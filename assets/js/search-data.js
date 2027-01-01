@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/news/";
           },
+        },{id: "nav-ai-ic-design",
+          title: "AI IC design",
+          description: "Quickstart guide for installing IIC-OSIC-TOOLS (OpenPDK), connecting AI coding agents to it, and exploring curated resources.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/ai-ic-design/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
