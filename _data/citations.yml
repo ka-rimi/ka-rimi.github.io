@@ -1,0 +1,83 @@
+metadata:
+  last_updated: '2027-01-01'
+papers:
+  Ps0WcM4AAAAJ:2osOgNQ5qMEC:
+    citations: 10
+    title: Power feedback control unit for closed-loop wirelessly powered biomedical implants
+    year: '2023'
+  Ps0WcM4AAAAJ:9yKSN-GCB0IC:
+    citations: 6
+    title: Modeling and analysis of a wirelessly powered closed-loop implant for epilepsy
+    year: '2022'
+  Ps0WcM4AAAAJ:LkGwnXOMwfcC:
+    citations: 0
+    title: Implantable Dual-Band Inductive Link
+    year: '2025'
+  Ps0WcM4AAAAJ:Se3iqnhoufwC:
+    citations: 0
+    title: Wireless Data Communication
+    year: '2025'
+  Ps0WcM4AAAAJ:Tyk-4Ss8FVUC:
+    citations: 11
+    title: An analysis of an ASK demodulator with dual self-biased separated voltages for implantable applications
+    year: '2024'
+  Ps0WcM4AAAAJ:UeHWp8X0CEIC:
+    citations: 2
+    title: Design of a Dual-Band Wireless Power and Data Transfer Coil for Multisite Biomedical Implants
+    year: '2023'
+  Ps0WcM4AAAAJ:W7OEmFMy1HYC:
+    citations: 14
+    title: A wireless power conversion chain with fully on-chip automatic resonance tuning system for biomedical implants
+    year: '2024'
+  Ps0WcM4AAAAJ:WF5omc3nYNoC:
+    citations: 0
+    title: System-Level Modeling
+    year: '2025'
+  Ps0WcM4AAAAJ:Y0pCki6q_DkC:
+    citations: 52
+    title: Wirelessly powered and bi-directional data communication system with adaptive conversion chain for multisite biomedical implants over single inductive link
+    year: '2024'
+  Ps0WcM4AAAAJ:YsMSGLbcyi4C:
+    citations: 6
+    title: Wireless power and data transceiver in a central implanted unit for biomedical applications
+    year: '2024'
+  Ps0WcM4AAAAJ:_FxGoFyzp5QC:
+    citations: 0
+    title: Wireless Power Conversion Chain and Control Methods
+    year: '2025'
+  Ps0WcM4AAAAJ:d1gkVwhDpl0C:
+    citations: 7
+    title: Simultaneous Wireless Power and Data Transmission Through a Single Inductive Link For Multiple Implantable Medical Devices
+    year: '2022'
+  Ps0WcM4AAAAJ:eQOLeE2rZwMC:
+    citations: 2
+    title: "An offset\u2010enhanced active rectifier with delay compensated active diodes for wirelessly powered biomedical implants"
+    year: '2024'
+  Ps0WcM4AAAAJ:hqOjcs7Dif8C:
+    citations: 0
+    title: Integrated Wireless Power, Data Communication, and Thermal Sensing Systems for Autonomous Multisite Brain Implants
+    year: '2026'
+  Ps0WcM4AAAAJ:qjMakFHDy7sC:
+    citations: 10
+    title: A 13.56 MHz active rectifier with digitally-assisted and delay compensated comparators for biomedical implantable devices
+    year: '2023'
+  Ps0WcM4AAAAJ:roLk4NBRz8UC:
+    citations: 0
+    title: System-On-Chip Integration
+    year: '2025'
+  Ps0WcM4AAAAJ:u-x6o8ySG0sC:
+    citations: 10
+    title: System-level modeling of a safe autonomous closed-loop epileptic seizure control implant
+    year: '2021'
+  Ps0WcM4AAAAJ:u5HHmVD_uO8C:
+    citations: 184
+    title: 'Wireless power and data transmission for implanted devices via inductive links: A systematic review'
+    year: '2021'
+  Ps0WcM4AAAAJ:ufrVoPGSRksC:
+    citations: 0
+    title: Towards On-Chip CMOS Temperature Sensing
+    year: '2025'
+  Ps0WcM4AAAAJ:zYLM7Y9cAGgC:
+    citations: 15
+    title: A wireless power and bi-directional data transfer system using a single inductive link for biomedical implants
+    year: '2023'

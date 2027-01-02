@@ -1,0 +1,32 @@
+- period: "2024 – 2026"
+  institution: "ChipIC Microelectronics GmbH"
+  url: ""
+  department: "Basel, Switzerland"
+  role: "Analog & Mixed-Signal Design Engineer"
+  note: "CMOS analog and mixed-signal circuit design for LF/HF RFID applications."
+  logo: "assets/img/logos/chipic.png"
+  logo_wide: true
+  logo_dark_invert: false
+
+- period: "2020 – 2024"
+  institution: "EPFL"
+  url: "https://www.epfl.ch/"
+  department: "Microsystems and Microelectronics (EDMI) · RFIC & BNMS Groups"
+  role: "Ph.D. in Microelectronics and Electrical Engineering"
+  advisors:
+    - name: "Catherine Dehollain"
+      url: "https://people.epfl.ch/catherine.dehollain"
+    - name: "Alexandre Schmid"
+      url: "https://people.epfl.ch/alexandre.schmid"
+  logo: "assets/img/logos/epfl.png"
+  logo_wide: false
+  logo_dark_invert: false
+
+- period: "2015 – 2019"
+  institution: "Sharif University of Technology"
+  url: "https://en.sharif.ir/"
+  department: "Department of Electrical Engineering · Electronic Circuits and Systems"
+  role: "B.Sc. in Electrical Engineering"
+  logo: "assets/img/logos/sharif.png"
+  logo_wide: false
+  logo_dark_invert: true

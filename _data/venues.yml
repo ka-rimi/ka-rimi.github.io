@@ -1,0 +1,41 @@
+"IEEE Sens. J.":
+  url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=7361
+  color: "#00629B"
+
+"IEEE TBioCAS":
+  url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4156126
+  color: "#00629B"
+
+"IEEE OJCAS":
+  url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8782710
+  color: "#00629B"
+
+"IEEE TCAS-II":
+  url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8920
+  color: "#00629B"
+
+"BioCAS":
+  color: "#DA291C"
+
+"ESSCIRC":
+  color: "#DA291C"
+
+"PRIME":
+  color: "#8E24AA"
+
+"LASCAS":
+  color: "#2E7D32"
+
+"NorCAS":
+  color: "#1565C0"
+
+"BioSMART":
+  color: "#00838F"
+
+"Electron. Lett.":
+  url: https://ietresearch.onlinelibrary.wiley.com/journal/1350911x
+  color: "#455A64"
+
+"Springer":
+  url: https://link.springer.com/book/10.1007/978-3-031-90839-2
+  color: "#E65100"

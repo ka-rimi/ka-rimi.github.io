@@ -1,0 +1,270 @@
+# Curated resources for AI-assisted IC design and open-source PDK flows.
+# To add a new entry (GitHub repo, LinkedIn post, video, tool, etc.), append an item under any category:
+#
+# - name: "Resource Name"
+#   type: "GitHub" # e.g., GitHub, Tool, PDK, Benchmark, Video, LinkedIn, Blog, Profile, List, Platform
+#   url: "https://..."
+#   description: "Short one-line description."
+#   tags: ["analog", "sky130"] # optional
+
+- category: "AI Agents & Automation"
+  id: "ai-agents"
+  icon: "fa-solid fa-robot"
+  description: "LLM agents, Virtuoso/MCP bridges, reusable skills, and ML-driven analog/mixed-signal layout synthesis."
+  items:
+    - name: "virtuoso-bridge-lite"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/virtuoso-bridge-lite"
+      description: "Let AI agents drive Cadence Virtuoso and Spectre locally or over SSH via Python, SKILL, CLI, or MCP."
+      tags: ["MCP", "Virtuoso", "Spectre"]
+    - name: "analog-agents"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/analog-agents"
+      description: "15 agentic skills, CLI utilities, checklists, and Spectre/Virtuoso hooks for analog IC design."
+      tags: ["LLM agent", "skills", "AMS"]
+    - name: "ams-skills"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/ams-skills"
+      description: "Agent skills for SAR ADC, DAC, PLL, SerDes, op amps, LDO, buck, bandgap, and Verilog-A with runnable testbenches."
+      tags: ["skills", "AMS", "Verilog-A"]
+    - name: "analog-canvas"
+      type: "GitHub"
+      url: "https://github.com/cascode-ai/analog-canvas"
+      description: "Circuit design assets, SPICE fixtures, and an auditable agentic workflow for analog IC design."
+      tags: ["agent", "SPICE", "cascode-ai"]
+    - name: "AMS-IO-Agent"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/AMS-IO-Agent"
+      description: "LLM agent and deterministic SKILL generator for automated IC IO pad ring schematic and layout in Virtuoso."
+      tags: ["IO ring", "SKILL", "Virtuoso"]
+    - name: "PANDA"
+      type: "GitHub"
+      url: "https://github.com/PKU-IDEA/PANDA"
+      description: "LLM-enhanced, performance-driven analog design framework bridging design intent, sizing, simulation, and layout."
+      tags: ["LLM", "sizing", "layout"]
+    - name: "ALIGN"
+      type: "GitHub"
+      url: "https://github.com/ALIGN-analoglayout/ALIGN-public"
+      description: "Automated analog layout generation from SPICE netlists to GDSII with constraint-aware placement and routing."
+      tags: ["SPICE-to-GDS", "layout", "DARPA"]
+    - name: "MAGICAL"
+      type: "GitHub"
+      url: "https://github.com/magical-eda/MAGICAL"
+      description: "Machine-generated analog IC layout synthesis featuring ML-based well generation and routing optimization."
+      tags: ["ML", "layout", "analog"]
+    - name: "OpenFASOC & gLayout"
+      type: "GitHub"
+      url: "https://github.com/idea-fasoc/OpenFASOC"
+      description: "Fully open-source autonomous analog SoC synthesis and Python procedural layout generators (gLayout)."
+      tags: ["open-source", "generators", "Python"]
+
+- category: "Benchmarks & Arenas"
+  id: "benchmarks"
+  icon: "fa-solid fa-trophy"
+  description: "Evaluations and live leaderboards testing how well AI models and agents design real analog circuits and layouts."
+  items:
+    - name: "Chip Arena"
+      type: "Arena"
+      url: "https://chip-arena.com/"
+      description: "Compare which AI designs chips best by voting on AI-drawn schematics and exploring benchmarks."
+      tags: ["benchmark", "schematics", "LLM"]
+    - name: "BeyondDRC"
+      type: "Benchmark"
+      url: "https://liixtt.github.io/BeyondDRC/#/"
+      description: "Analog IC layout benchmark evaluating AI agents turning verified SKY130 schematics into post-extraction spec-passing layouts."
+      tags: ["SKY130", "layout", "PEX"]
+    - name: "razavi-bench"
+      type: "Benchmark"
+      url: "https://github.com/Arcadia-1/razavi-bench"
+      description: "50 expert-curated analog IC design reasoning problems and LLM evaluation benchmark."
+      tags: ["analog", "reasoning", "LLM"]
+    - name: "analog-design-bench"
+      type: "Benchmark"
+      url: "https://github.com/Arcadia-1/analog-design-bench"
+      description: "Open SKY130 + ngspice benchmark with 50 block-level tasks for evaluating agentic analog IC design."
+      tags: ["SKY130", "ngspice", "agent"]
+
+- category: "IC Design Tools for OpenPDK"
+  id: "open-tools"
+  icon: "fa-solid fa-screwdriver-wrench"
+  description: "Schematic, simulation, layout, verification, and RTL-to-GDSII flows for open-source silicon."
+  items:
+    - name: "IIC-OSIC-TOOLS"
+      type: "GitHub"
+      url: "https://github.com/iic-jku/IIC-OSIC-TOOLS"
+      description: "All-in-one Docker environment bundling Xschem, ngspice, KLayout, Magic, Netgen, OpenLane, and open PDKs."
+      tags: ["Docker", "all-in-one", "JKU"]
+    - name: "Tutorial: Xschem & ngspice with GF180MCU (Part 1)"
+      type: "Video"
+      url: "https://www.youtube.com/watch?v=MdywD87-DVg"
+      description: "Step-by-step video walkthrough by IIC-OSIC-TOOLS on schematic capture and simulation using GF180MCU."
+      tags: ["YouTube", "Xschem", "GF180MCU"]
+    - name: "Xschem"
+      type: "Tool"
+      url: "https://github.com/StefanSchippers/xschem"
+      description: "Schematic capture and netlisting tool for analog/mixed-signal design supporting SPICE (ngspice) and Verilog."
+      tags: ["schematic", "analog", "netlist"]
+    - name: "ngspice"
+      type: "Tool"
+      url: "https://ngspice.sourceforge.io/"
+      description: "Open-source mixed-level/mixed-signal circuit simulator (DC, AC, transient, noise, Monte Carlo)."
+      tags: ["SPICE", "simulation"]
+    - name: "wishspice"
+      type: "GitHub"
+      url: "https://github.com/cascode-ai/wishspice"
+      description: "Fast local Spectre/SPICE-compatible analog and RF circuit simulator with a Rust core and Verilog-A JIT."
+      tags: ["Rust", "RF", "Verilog-A"]
+    - name: "KLayout"
+      type: "Tool"
+      url: "https://github.com/KLayout/klayout"
+      description: "Fast GDSII/OASIS layout viewer and editor with Python/Ruby scripting, DRC, and LVS decks for open PDKs."
+      tags: ["layout", "GDS", "DRC/LVS"]
+    - name: "Magic VLSI"
+      type: "Tool"
+      url: "https://github.com/RTimothyEdwards/magic"
+      description: "VLSI layout editor, parasitic extractor, and DRC engine tightly integrated with SKY130 and GF180MCU."
+      tags: ["layout", "DRC", "PEX"]
+    - name: "Netgen"
+      type: "Tool"
+      url: "https://github.com/RTimothyEdwards/netgen"
+      description: "Netlist comparison tool used for Layout Versus Schematic (LVS) verification in open-source ASIC flows."
+      tags: ["LVS", "verification"]
+    - name: "gdsfactory"
+      type: "GitHub"
+      url: "https://github.com/gdsfactory/gdsfactory"
+      description: "Python library for programmatic chip layout, PCells, DRC/LVS, and multi-domain simulation."
+      tags: ["Python", "PCells", "GDS"]
+    - name: "oa-gnss-lna"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/oa-gnss-lna"
+      description: "Open dual-band L1/L5 GNSS LNA in IHP SG13G2 (0.7 mA, 0.75 dB NF) with GDS, layout-as-code, and extracted netlists."
+      tags: ["IHP SG13G2", "RF", "example"]
+    - name: "OpenLane 2"
+      type: "GitHub"
+      url: "https://github.com/efabless/openlane2"
+      description: "Modular, Python-based automated RTL-to-GDSII digital ASIC implementation flow."
+      tags: ["RTL-to-GDS", "digital", "Python"]
+    - name: "OpenROAD"
+      type: "GitHub"
+      url: "https://github.com/The-OpenROAD-Project/OpenROAD"
+      description: "Autonomous RTL-to-GDSII digital physical design engine covering floorplanning, placement, routing, and STA."
+      tags: ["P&R", "STA", "digital"]
+    - name: "Yosys"
+      type: "GitHub"
+      url: "https://github.com/YosysHQ/yosys"
+      description: "Open-source RTL synthesis suite turning Verilog/SystemVerilog into gate-level netlists."
+      tags: ["synthesis", "Verilog"]
+    - name: "Tiny Tapeout"
+      type: "Platform"
+      url: "https://github.com/TinyTapeout"
+      description: "Educational and low-cost multi-project wafer shuttle making open-source ASIC fabrication accessible."
+      tags: ["tapeout", "MPW", "community"]
+
+- category: "OpenPDKs"
+  id: "openpdks"
+  icon: "fa-solid fa-microchip"
+  description: "Open-source foundry process design kits enabling free silicon design, simulation, and tapeout."
+  items:
+    - name: "SkyWater SKY130"
+      type: "PDK"
+      url: "https://github.com/google/skywater-pdk"
+      description: "Mature 130 nm CMOS open-source PDK backed by Google; widely used for digital, analog, and mixed-signal tapeouts."
+      tags: ["130nm", "CMOS", "mixed-signal"]
+    - name: "GlobalFoundries GF180MCU"
+      type: "PDK"
+      url: "https://github.com/google/gf180mcu-pdk"
+      description: "180 nm open-source CMOS PDK supporting 3.3 V / 5 V options, well-suited for analog and power management."
+      tags: ["180nm", "CMOS", "PMIC"]
+    - name: "IHP SG13G2"
+      type: "PDK"
+      url: "https://github.com/IHP-GmbH/IHP-Open-PDK"
+      description: "130 nm SiGe BiCMOS open-source PDK with high-performance HBTs, popular for RF, mmWave, and high-speed analog."
+      tags: ["130nm", "SiGe BiCMOS", "RF"]
+    - name: "open_pdks"
+      type: "PDK"
+      url: "https://github.com/RTimothyEdwards/open_pdks"
+      description: "Installer and build framework that configures open PDKs (SKY130, GF180MCU) for Magic, Netgen, Xschem, and KLayout."
+      tags: ["installer", "EDA setup"]
+
+- category: "Learning, Toolboxes & Curated Lists"
+  id: "lists-learning"
+  icon: "fa-solid fa-book-open"
+  description: "Interactive classrooms, modeling toolboxes, textbook problem sets, and awesome repositories."
+  items:
+    - name: "Circuits & Systems Classroom"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/circuits-and-systems-classroom"
+      description: "Interactive lessons and references for analog and mixed-signal circuits: ADCs, PLLs, feedback, noise, and signals."
+      tags: ["ADC", "PLL", "interactive"]
+    - name: "ADCToolbox"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1/ADCToolbox"
+      description: "Toolbox for ADC modeling, testing, analysis, and calibration."
+      tags: ["ADC", "MATLAB/Python", "testing"]
+    - name: "analog-bibles"
+      type: "GitHub"
+      url: "https://github.com/cascode-ai/analog-bibles"
+      description: "1,824 end-of-chapter problems from Razavi, Gray, and Allen analog IC textbooks with step-by-step worked solutions."
+      tags: ["textbooks", "analog", "solutions"]
+    - name: "awesome-open-ic"
+      type: "List"
+      url: "https://github.com/vibeic/awesome-open-ic"
+      description: "Broad catalog of open-source IC design tools, IP cores, PDKs, verification flows, and AI-agent/MCP integrations."
+      tags: ["curated", "OpenPDK", "MCP"]
+    - name: "Awesome-LLM4EDA"
+      type: "List"
+      url: "https://github.com/Thinklab-SJTU/Awesome-LLM4EDA"
+      description: "Tracked papers and resources on applying Large Language Models to EDA, HDL generation, and script automation."
+      tags: ["LLM", "papers", "EDA"]
+    - name: "awesome-ai4eda"
+      type: "List"
+      url: "https://github.com/ai4eda/awesome-ai4eda"
+      description: "Updated paper index covering AI/ML for placement, routing, logic synthesis, and PPA prediction."
+      tags: ["AI", "papers", "EDA"]
+    - name: "awesome-Analog-IC-Design-Automation"
+      type: "List"
+      url: "https://github.com/parkerluxu/awesome-Analog-IC-Design-Automation"
+      description: "Curated index of analog IC design automation methodologies, sizing tools, and layout frameworks."
+      tags: ["analog", "automation"]
+    - name: "awesome-opensource-asic-resources"
+      type: "List"
+      url: "https://github.com/mattvenn/awesome-opensource-asic-resources"
+      description: "Zero-to-ASIC learning guides, tutorials, and open-source silicon ecosystem references."
+      tags: ["tutorials", "ASIC"]
+
+- category: "Profiles, Blogs & LinkedIn Posts"
+  id: "posts-links"
+  icon: "fa-brands fa-linkedin"
+  description: "Researchers, GitHub orgs, blogs, and selected LinkedIn posts worth following."
+  items:
+    - name: "Token Zhang (Arcadia-1)"
+      type: "Profile"
+      url: "https://tokenzhang.com/"
+      description: "Analog/mixed-signal IC design, AI-native EDA research, benchmarks, and open-source chip tools."
+      tags: ["researcher", "AI-EDA", "AMS"]
+    - name: "Arcadia-1 on GitHub"
+      type: "GitHub"
+      url: "https://github.com/Arcadia-1"
+      description: "Open-source repositories for Virtuoso/MCP bridges, analog agent skills, benchmarks, and ADC/AMS tools."
+      tags: ["GitHub", "analog", "agents"]
+    - name: "cascode-ai on GitHub"
+      type: "GitHub"
+      url: "https://github.com/cascode-ai"
+      description: "Analog Canvas, wishspice simulator, analog textbook problem sets, and open-source silicon projects."
+      tags: ["GitHub", "AI-EDA", "SPICE"]
+    - name: "circuit mind — Analog IC Design Blog"
+      type: "Blog"
+      url: "https://circuitmind.webflow.io/"
+      description: "Practical notes on analog IC design topics including OTAs, active rectifier schematics/layouts, and CMOS tips."
+      tags: ["analog", "blog", "personal"]
+    - name: "Springer Book Announcement (Brain Implants CMOS)"
+      type: "LinkedIn"
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7357073709163053056/"
+      description: "Announcement of our 2025 Springer book on wireless power, data telemetry, and thermal sensing in CMOS implants."
+      tags: ["LinkedIn", "book", "CMOS"]
+    # Add more LinkedIn posts or useful links here:
+    # - name: "Post title"
+    #   type: "LinkedIn"
+    #   url: "https://www.linkedin.com/posts/..."
+    #   description: "One-line summary of why it's useful."
+    #   tags: ["AI", "OpenPDK"]

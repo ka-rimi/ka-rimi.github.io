@@ -1,0 +1,442 @@
+/*******************************************************************************
+ * Education & Work Timeline
+ * Inspired by https://tokenzhang.com/#education
+ ******************************************************************************/
+
+.edu-timeline {
+  --edu-spine-x: 0.7rem;
+  --edu-spine-w: 2px;
+  --edu-col: 1.4rem;
+  --edu-gap: 1rem;
+  --edu-visit-indent: 1.35rem;
+  --edu-visit-gap: 0.85rem;
+
+  position: relative;
+  display: grid;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0.75rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: var(--edu-spine-x);
+    top: 0.55rem;
+    bottom: 0.85rem;
+    width: var(--edu-spine-w);
+    background: var(--global-text-color);
+    border-radius: 999px;
+    transform: translateX(-50%);
+    opacity: 0.85;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: var(--edu-spine-x);
+    top: 0.15rem;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid var(--global-text-color);
+    transform: translateX(-50%);
+    z-index: 1;
+    opacity: 0.85;
+  }
+}
+
+.edu-item {
+  position: relative;
+  min-width: 0;
+  padding: 0.5rem 0 0.9rem;
+  overflow-x: clip;
+}
+
+.edu-degree-row,
+.edu-visit-row {
+  display: grid;
+  grid-template-columns: var(--edu-col) minmax(0, 1fr);
+  gap: var(--edu-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.edu-visit-row {
+  margin-top: var(--edu-visit-gap);
+  align-items: stretch;
+}
+
+.edu-rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+}
+
+.edu-rail--spacer {
+  pointer-events: none;
+}
+
+.edu-marker {
+  position: relative;
+  z-index: 2;
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--global-text-color);
+  border: 2px solid var(--global-bg-color);
+  box-shadow: 0 0 0 2px var(--global-text-color);
+}
+
+.edu-branch {
+  position: absolute;
+  top: var(--edu-branch-top, 50%);
+  left: var(--edu-branch-left, var(--edu-spine-x));
+  width: var(--edu-branch-width, 3rem);
+  height: var(--edu-branch-height, 5rem);
+  color: var(--global-text-color);
+  opacity: var(--edu-branch-ready, 0);
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.edu-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.95rem 1.15rem 1rem 1.2rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.65rem;
+  background: var(--global-card-bg-color);
+  transition: border-color 0.15s ease;
+}
+
+.edu-card--degree:hover,
+.edu-card--visit:hover {
+  border-color: var(--global-theme-color);
+}
+
+.edu-card--visit {
+  width: min(calc(100% - var(--edu-visit-indent)), 32rem);
+  margin-left: var(--edu-visit-indent);
+  padding: 0.75rem 1rem 0.8rem 1.05rem;
+}
+
+.edu-card-body {
+  min-width: 0;
+}
+
+.edu-period {
+  margin: 0 0 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+}
+
+.edu-card--visit .edu-period {
+  margin-bottom: 0.2rem;
+  font-size: 0.74rem;
+}
+
+.edu-school {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--global-text-color);
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--global-divider-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration-color: var(--global-theme-color);
+    }
+  }
+}
+
+.edu-card--visit .edu-school {
+  font-size: 0.96rem;
+}
+
+.edu-department {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--global-text-color-light);
+}
+
+.edu-degree {
+  margin: 0.28rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--global-text-color);
+}
+
+.edu-card--visit .edu-degree {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.edu-note {
+  margin: 0.22rem 0 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
+}
+
+.edu-supervisor {
+  margin: 0.42rem 0 0;
+  font-size: 0.86rem;
+  color: var(--global-text-color-light);
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--global-divider-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration-color: var(--global-theme-color);
+    }
+  }
+}
+
+.edu-supervisor-label {
+  color: var(--global-text-color-light);
+  margin-right: 0.4em;
+
+  &::after {
+    content: " ·";
+  }
+}
+
+.edu-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 3.9rem;
+  height: 3.9rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.edu-card--logo-wide .edu-logo {
+  width: 6.5rem;
+  height: 1.9rem;
+}
+
+.edu-card--visit .edu-logo {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.edu-card--visit.edu-card--logo-wide .edu-logo {
+  width: 5.2rem;
+  height: 1.5rem;
+}
+
+.edu-logo--icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--global-divider-color);
+  color: var(--global-theme-color);
+  font-size: 1.5rem;
+}
+
+.edu-card--visit .edu-logo--icon {
+  font-size: 1.25rem;
+}
+
+html[data-theme="dark"] .edu-logo--invert-dark {
+  filter: invert(1);
+}
+
+@media (max-width: 576px) {
+  .edu-timeline {
+    --edu-spine-x: 0.55rem;
+    --edu-col: 1.1rem;
+    --edu-gap: 0.55rem;
+    --edu-visit-indent: 0.65rem;
+    --edu-visit-gap: 0.65rem;
+  }
+
+  .edu-card,
+  .edu-card--degree,
+  .edu-card--visit {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    gap: 0.6rem 0.75rem;
+  }
+
+  .edu-card--visit {
+    width: calc(100% - var(--edu-visit-indent));
+  }
+
+  .edu-logo,
+  .edu-card--visit .edu-logo {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .edu-card--logo-wide .edu-logo,
+  .edu-card--visit.edu-card--logo-wide .edu-logo {
+    width: 4.5rem;
+    height: 1.3rem;
+  }
+
+  .edu-school {
+    font-size: 1rem;
+  }
+}
+
+/*******************************************************************************
+ * Featured Book Card
+ ******************************************************************************/
+
+.featured-book-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  margin: 0.75rem 0 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.65rem;
+  background: var(--global-card-bg-color);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+  }
+}
+
+.featured-book-cover {
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+  }
+
+  &:hover img {
+    transform: translateY(-2px);
+  }
+}
+
+.featured-book-body {
+  min-width: 0;
+}
+
+.featured-book-meta {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--global-theme-color);
+}
+
+.featured-book-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+
+  a {
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
+.featured-book-authors {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color);
+
+  em {
+    font-style: normal;
+    border-bottom: 1px solid;
+  }
+
+  a {
+    color: var(--global-text-color);
+    border-bottom: 1px dashed var(--global-theme-color);
+
+    &:hover {
+      text-decoration: none;
+      border-bottom-style: solid;
+    }
+  }
+}
+
+.featured-book-desc {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+}
+
+.featured-book-isbn {
+  margin: 0 0 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--global-text-color-light);
+}
+
+.featured-book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  a.btn {
+    margin: 0;
+    padding: 0.25rem 0.9rem;
+    color: var(--global-text-color);
+    border: 1px solid var(--global-text-color);
+    font-size: 0.8rem;
+
+    &:hover {
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .featured-book-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: left;
+  }
+
+  .featured-book-cover {
+    width: 140px;
+  }
+}

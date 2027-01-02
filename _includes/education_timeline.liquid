@@ -1,0 +1,156 @@
+{% if site.data.timeline and site.data.timeline.size > 0 %}
+  <ol class="edu-timeline">
+    {% for item in site.data.timeline %}
+      <li class="edu-item{% if item.branches and item.branches.size > 0 %} edu-item--has-visits{% endif %}">
+        <div class="edu-degree-row">
+          <div class="edu-rail" aria-hidden="true">
+            <div class="edu-marker" data-edu-origin></div>
+          </div>
+          <div class="edu-card edu-card--degree{% if item.logo_wide %} edu-card--logo-wide{% endif %}">
+            <div class="edu-card-body">
+              <p class="edu-period">{{ item.period }}</p>
+              <h3 class="edu-school">
+                {% if item.url and item.url != '' %}
+                  <a href="{{ item.url }}">{{ item.institution }}</a>
+                {% else %}
+                  {{ item.institution }}
+                {% endif %}
+              </h3>
+              {% if item.department %}
+                <p class="edu-department">{{ item.department }}</p>
+              {% endif %}
+              {% if item.role %}
+                <p class="edu-degree">{{ item.role }}</p>
+              {% endif %}
+              {% if item.note %}
+                <p class="edu-note">{{ item.note }}</p>
+              {% endif %}
+              {% if item.advisors and item.advisors.size > 0 %}
+                <p class="edu-supervisor">
+                  <span class="edu-supervisor-label">
+                    {%- if item.advisors.size > 1 %}Advisors{% else %}Advisor{% endif -%}
+                  </span>
+                  {% for adv in item.advisors %}
+                    {% if adv.url and adv.url != '' %}
+                      <a href="{{ adv.url }}">{{ adv.name }}</a>
+                    {% else %}
+                      {{ adv.name }}
+                    {% endif %}
+                    {% unless forloop.last %}, {% endunless %}
+                  {% endfor %}
+                </p>
+              {% endif %}
+            </div>
+            {% if item.logo %}
+              <img
+                class="edu-logo{% if item.logo_dark_invert %} edu-logo--invert-dark{% endif %}"
+                src="{{ item.logo | relative_url }}"
+                alt="{{ item.institution }} logo"
+                loading="lazy"
+                decoding="async"
+              >
+            {% elsif item.icon %}
+              <div class="edu-logo edu-logo--icon" aria-hidden="true">
+                <i class="{{ item.icon }}"></i>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if item.branches and item.branches.size > 0 %}
+          {% for branch in item.branches %}
+            <div class="edu-visit-row">
+              <div class="edu-rail edu-rail--spacer" aria-hidden="true"></div>
+              <div class="edu-card edu-card--visit{% if branch.logo_wide %} edu-card--logo-wide{% endif %}" data-edu-target>
+                <div class="edu-card-body">
+                  <p class="edu-period">{{ branch.period }}</p>
+                  <h3 class="edu-school">
+                    {% if branch.url and branch.url != '' %}
+                      <a href="{{ branch.url }}">{{ branch.institution }}</a>
+                    {% else %}
+                      {{ branch.institution }}
+                    {% endif %}
+                  </h3>
+                  {% if branch.role %}
+                    <p class="edu-degree">{{ branch.role }}</p>
+                  {% endif %}
+                  {% if branch.note %}
+                    <p class="edu-note">{{ branch.note }}</p>
+                  {% endif %}
+                </div>
+                {% if branch.logo %}
+                  <img
+                    class="edu-logo{% if branch.logo_dark_invert %} edu-logo--invert-dark{% endif %}"
+                    src="{{ branch.logo | relative_url }}"
+                    alt="{{ branch.institution }} logo"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {% elsif branch.icon %}
+                  <div class="edu-logo edu-logo--icon" aria-hidden="true">
+                    <i class="{{ branch.icon }}"></i>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            <svg class="edu-branch" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path
+                d="M0 0 V58 C0 84, 24 100, 64 100"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              ></path>
+            </svg>
+          {% endfor %}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+
+  <script>
+    (function () {
+      function positionBranches() {
+        document.querySelectorAll('.edu-item--has-visits').forEach(function (item) {
+          var origin = item.querySelector('[data-edu-origin]');
+          var targets = item.querySelectorAll('[data-edu-target]');
+          var branches = item.querySelectorAll('.edu-branch');
+          if (!origin || !targets.length) return;
+          var itemRect = item.getBoundingClientRect();
+          var originRect = origin.getBoundingClientRect();
+          var startX = originRect.left + originRect.width / 2 - itemRect.left;
+          var startY = originRect.top + originRect.height / 2 - itemRect.top;
+          targets.forEach(function (target, i) {
+            var svg = branches[i];
+            if (!svg) return;
+            var targetRect = target.getBoundingClientRect();
+            var endX = targetRect.left - itemRect.left;
+            var endY = targetRect.top + targetRect.height / 2 - itemRect.top;
+            var w = Math.max(8, endX - startX);
+            var h = Math.max(12, endY - startY);
+            svg.style.setProperty('--edu-branch-left', startX + 'px');
+            svg.style.setProperty('--edu-branch-top', startY + 'px');
+            svg.style.setProperty('--edu-branch-width', w + 'px');
+            svg.style.setProperty('--edu-branch-height', h + 'px');
+            svg.style.setProperty('--edu-branch-ready', '1');
+          });
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', positionBranches);
+      } else {
+        positionBranches();
+      }
+      window.addEventListener('load', positionBranches);
+      window.addEventListener('resize', positionBranches);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(positionBranches);
+        document.querySelectorAll('.edu-timeline').forEach(function (el) {
+          ro.observe(el);
+        });
+      }
+    })();
+  </script>
+{% endif %}
